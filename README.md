@@ -83,6 +83,7 @@ The production cookie is `Secure`, `HttpOnly`, and `SameSite=None` so the Vercel
 
 ## API
 
+- `GET /` — API status and health-check path.
 - `POST /api/auth/register` — `{ "name", "email", "password" }`; creates an account and signs in.
 - `POST /api/auth/login` — `{ "email", "password" }`; signs in.
 - `POST /api/auth/logout` — clears the auth cookie.
