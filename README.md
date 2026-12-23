@@ -15,7 +15,7 @@ A React + Express authentication app designed for a Vercel frontend, Render API,
 
 New accounts receive the `user` role. The API protects admin endpoints with role-based authorization; roles should only be changed by trusted server-side administration.
 
-To create the first administrator, register that account normally, then in MongoDB Atlas open the app database's `users` collection and change only that account's `role` field from `user` to `admin`. There is no public admin signup or role-escalation endpoint. Admins can search users and change roles; the API prevents removing the last admin or an admin's own access.
+To provision the first administrator, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the server environment and run `npm run admin:provision` from the `server` directory. The password must be at least 12 characters and is stored as a bcrypt hash. If that email already belongs to a non-admin account, the command promotes it and sets the configured password; an account already marked as admin is left unchanged. Never commit real credentials or put them in the frontend. An admin signs in through the regular app login page, then opens **Open admin panel** from the account dashboard. There is no public admin signup or role-escalation endpoint. Admins can search users and change roles; the API prevents removing the last admin or an admin's own access.
 
 ## Run locally
 
@@ -68,7 +68,9 @@ Requirements: Node.js 20+ and a MongoDB database (local or Atlas).
   - `MONGODB_URI`: Atlas connection string
   - `JWT_SECRET`: a unique, high-entropy secret
   - `CLIENT_ORIGIN`: the deployed Vercel origin, e.g. `https://your-app.vercel.app` (comma-separated origins are supported)
+  - `ADMIN_EMAIL` and `ADMIN_PASSWORD`: administrator account credentials, stored as Render environment secrets
   - `NODE_ENV`: `production`
+- After deploying the API, run `npm run admin:provision` once from the Render Shell to create or promote the administrator account. Do not set these credentials as `VITE_*` variables or commit them to the repository.
 - Wait for the service to become healthy at `/api/health`.
 
 ### 3. Frontend on Vercel

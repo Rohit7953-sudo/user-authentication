@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "node --watch src/index.js"
+    "dev": "node --watch src/index.js",
+    "admin:provision": "node src/scripts/provision-admin.js"
   },
   "engines": {
     "node": ">=20"
